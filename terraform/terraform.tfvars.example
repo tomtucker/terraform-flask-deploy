@@ -1,0 +1,29 @@
+# AWS Configuration
+region = "us-east-1"  # Change to your preferred AWS region
+
+# EC2 Configuration
+ami_id        = "ami-053b0d53c279acc90"  # Ubuntu 22.04 LTS (update for your region)
+instance_type = "t2.micro"                # Instance type (t2.micro is free tier eligible)
+
+# Networking Configuration
+vpc-cidr  = "10.0.0.0/16"  # VPC CIDR block
+subnet_az = "us-east-1a"   # Availability zone for subnet
+
+# Security Configuration
+key_name         = "terraform-flask-key"             # SSH key pair name
+public_key       = "ssh-rsa AAAAB3Nza... your-email@example.com"  # Your public SSH key content
+private_key_path = "~/.ssh/terraform_flask_key"      # Path to your private key file
+sg-name          = "terraform-flask-sg"              # Security group name
+
+# Application Configuration (optional - defaults work fine)
+# ssh_user             = "ubuntu"                      # SSH username for the AMI
+# app_source_path      = "../app/app.py"              # Path to Flask application
+# template_source_path = "../app/templates/index.html" # Path to HTML template
+
+# Instructions:
+# 1. Copy this file to terraform.tfvars: cp terraform.tfvars.example terraform.tfvars
+# 2. Generate SSH keys if needed: ssh-keygen -t rsa -b 4096 -f ~/.ssh/flask_app_key
+# 3. Get your public key content: cat ~/.ssh/flask_app_key.pub
+# 4. Update all values above with your actual configuration
+# 5. Find the correct AMI for your region: aws ec2 describe-images --owners 099720109477 --filters "Name=name,Values=ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*" --query 'sort_by(Images, &CreationDate)[-1].ImageId'
+# 6. Never commit terraform.tfvars to version control (it's in .gitignore)
